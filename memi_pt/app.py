@@ -10,6 +10,11 @@ import memi_pt.providers  # noqa: F401
 # The cards' answers and tags are translated by each provider.
 ENGLISH = {
     "subtitle": "practise your memory",
+    "description": "Free picture quiz about Portugal: name its districts, cities, monuments, rivers, kings, food and famous people. No account needed.",
+    "home_title": "memi portugal — picture quiz about Portugal",
+    "category_title": "{category} picture quiz — {title}",
+    "category_description": "{category}: {count} cards to name from memory. {description}",
+    "category_intro": "{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     "sponsor_text": "sponsor",
     "label_related_sites": "more memi games",
     "about_html": """
@@ -144,6 +149,13 @@ config = MemiConfig(
     layout="enriched",
     title="memi portugal",
     subtitle="pratica a tua memória",
+    # Search and link previews (see memi_engine/seo.py): what Google shows
+    # for the home page and for each category's landing page.
+    description="Quiz de imagens grátis sobre Portugal: adivinha distritos, cidades, monumentos, rios, reis, comida e pessoas famosas. Sem conta.",
+    home_title="memi portugal — quiz de imagens sobre Portugal",
+    category_title="{category} — quiz de imagens | {title}",
+    category_description="{category}: {count} cartas para adivinhar de memória. {description}",
+    category_intro="{count} cartas nesta categoria. Olha para cada imagem e tenta dizer o que é antes de revelares a resposta.",
     favicon_color="#006600",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="apoiar",
