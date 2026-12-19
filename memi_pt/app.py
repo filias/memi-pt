@@ -115,12 +115,12 @@ ENGLISH = {
 }
 
 # The home page opens on the menu, and its empty card shows Portugal's outline
-# in its flag above "escolhe uma categoria" ("pick a category" at /en/). The
+# in one colour above "escolhe uma categoria" ("pick a category" at /en/). The
 # engine has no setting for
 # that, so this rides on analytics_html (raw HTML at the bottom of every page,
 # after app.js); loading a category replaces the card's text, so the map goes
-# with it. static/flag-map-portugal.svg: Wikimedia Commons, "Flag map of
-# Portugal.svg", public domain.
+# with it. static/map-portugal.png: the outline of Wikimedia Commons'
+# "Flag map of Portugal.svg" (public domain), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
@@ -132,7 +132,7 @@ HOME_CARD_HTML = """
     var label = status && status.textContent.trim();
     if (label === 'escolhe uma categoria' || label === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-portugal.svg" alt="Portugal">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-portugal.png" alt="Portugal">');
     }
 })();
 </script>
@@ -254,8 +254,8 @@ config = MemiConfig(
     label_all="todos",
     label_contents="o que há nesta categoria",
     languages={"en": ENGLISH},
-    # The "all done" card shows the same flag map as the home card.
-    done_html='<img class="home-map" src="/static/flag-map-portugal.svg" alt="Portugal">',
+    # The "all done" card shows the same map as the home card.
+    done_html='<img class="home-map" src="/static/map-portugal.png" alt="Portugal">',
 )
 
 import os
