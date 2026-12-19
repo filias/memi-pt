@@ -87,6 +87,8 @@ ENGLISH = {
     "label_more": "know more",
     "label_open_map": "open map",
     "label_listen": "listen",
+    "label_share": "share",
+    "label_link_copied": "link copied",
     "label_all": "all",
     "label_contents": "what's in this category",
     "category_labels": {
@@ -247,6 +249,8 @@ config = MemiConfig(
     label_more="saber mais",
     label_open_map="abrir mapa",
     label_listen="ouvir",
+    label_share="partilhar",
+    label_link_copied="ligação copiada",
     label_all="todos",
     label_contents="o que há nesta categoria",
     languages={"en": ENGLISH},
