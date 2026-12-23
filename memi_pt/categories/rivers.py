@@ -65,6 +65,40 @@ WIKIPEDIA = {
     "Pônsul": "Pônsul",
 }
 
+# Each river's Portuguese Wikipedia article, for the details panel (several
+# have no English article, and "Águeda" here is the Vouga's tributary).
+ARTICLES = {
+    "Tejo": "Rio Tejo",
+    "Douro": "Rio Douro",
+    "Guadiana": "Rio Guadiana",
+    "Mondego": "Rio Mondego",
+    "Minho": "Rio Minho",
+    "Sado": "Rio Sado",
+    "Vouga": "Rio Vouga",
+    "Cávado": "Rio Cávado",
+    "Lima": "Rio Lima",
+    "Ave": "Rio Ave",
+    "Tâmega": "Rio Tâmega",
+    "Zêzere": "Rio Zêzere",
+    "Nabão": "Rio Nabão",
+    "Lis": "Rio Lis",
+    "Arade": "Rio Arade",
+    "Gilão": "Rio Séqua",
+    "Paiva": "Rio Paiva",
+    "Côa": "Rio Coa",
+    "Sabor": "Rio Sabor",
+    "Corgo": "Rio Corgo",
+    "Águeda": "Rio Águeda (Vouga)",
+    "Dão": "Rio Dão",
+    "Alva": "Rio Alva",
+    "Tua": "Rio Tua",
+    "Sousa": "Rio Sousa",
+    "Vez": "Rio Vez",
+    "Mira": "Rio Mira",
+    "Ocreza": "Rio Ocreza",
+    "Pônsul": "Rio Pônsul",
+}
+
 # Notable info: length or key facts
 TAGS = {
     "Tejo": "1007 km, o mais longo da Península Ibérica",

@@ -26,7 +26,9 @@ from memi_pt.categories.paintings import (
     PAINTINGS,
     TAGS as PAINTING_TAGS,
 )
+from memi_pt import rivermaps
 from memi_pt.categories.rivers import (
+    ARTICLES as RIVER_ARTICLES,
     EN as RIVER_EN,
     RIVERS,
     TAGS as RIVER_TAGS,
@@ -217,7 +219,12 @@ class RiversProvider(CategoryProvider):
     items = RIVERS
     override_name = True
 
+    footers = ["osm"]
+
     def get_image(self, item):
+        result = rivermaps.get_river_map(item)
+        if result:
+            return result
         wiki = RIVER_WIKI.get(item, item)
         result = images.get_river_map(wiki)
         if not result or not result.get("image"):
@@ -228,8 +235,10 @@ class RiversProvider(CategoryProvider):
         return RIVER_TAGS.get(item)
 
     def get_wikipedia_title(self, item):
-        # The card is often a river map with no article link. No map in the
+        # The card is our own river map, with no article link. No map in the
         # panel: a river's Wikidata point is a single spot on it (its mouth).
+        if item in RIVER_ARTICLES:
+            return ("pt", RIVER_ARTICLES[item])
         return ("en", RIVER_WIKI.get(item, item))
 
 

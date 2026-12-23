@@ -162,6 +162,14 @@ config = MemiConfig(
     category_description="{category}: {count} cartas para adivinhar de memória. {description}",
     category_intro="{count} cartas nesta categoria. Olha para cada imagem e tenta dizer o que é antes de revelares a resposta.",
     favicon_color="#006600",
+    footers={
+        "osm": (
+            'Mapas dos rios: <a href="https://www.openstreetmap.org/copyright"'
+            ' target="_blank" rel="noopener"'
+            ' style="color:var(--tag-secondary);">© colaboradores do OpenStreetMap</a>'
+            " e Natural Earth"
+        ),
+    },
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="apoiar",
     # The memi.games landing page, then every other public edition (memi

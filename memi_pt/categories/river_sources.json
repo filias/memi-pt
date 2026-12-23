@@ -1,0 +1,124 @@
+{
+ "Tejo": {
+  "wikidata": "Q14294",
+  "osm": 2127463
+ },
+ "Douro": {
+  "wikidata": "Q14299",
+  "osm": 2566210
+ },
+ "Guadiana": {
+  "wikidata": "Q14305",
+  "osm": 289968
+ },
+ "Mondego": {
+  "wikidata": "Q15656",
+  "osm": 2579330
+ },
+ "Minho": {
+  "wikidata": "Q14554",
+  "osm": 1226237
+ },
+ "Sado": {
+  "wikidata": "Q16669",
+  "osm": 4576911
+ },
+ "Vouga": {
+  "wikidata": "Q15653",
+  "osm": 2579336
+ },
+ "Cávado": {
+  "wikidata": "Q14582",
+  "osm": 2383409
+ },
+ "Lima": {
+  "wikidata": "Q14558",
+  "osm": 2448396
+ },
+ "Ave": {
+  "wikidata": "Q14591",
+  "osm": 2566010
+ },
+ "Tâmega": {
+  "wikidata": "Q14608",
+  "osm": 2579335
+ },
+ "Zêzere": {
+  "wikidata": "Q15671",
+  "osm": 2579337
+ },
+ "Nabão": {
+  "wikidata": "Q6957053",
+  "osm": 2579331
+ },
+ "Lis": {
+  "wikidata": "Q1440763",
+  "osm": 2579365
+ },
+ "Arade": {
+  "wikidata": "Q2455320",
+  "osm": 2848635
+ },
+ "Gilão": {
+  "wikidata": "Q5562657",
+  "osm": null,
+  "osm_ways": [
+   79560048,
+   84579910,
+   84579911,
+   222997927
+  ]
+ },
+ "Paiva": {
+  "wikidata": "Q14617",
+  "osm": 2579332
+ },
+ "Côa": {
+  "wikidata": "Q14653",
+  "osm": 2191676
+ },
+ "Sabor": {
+  "wikidata": "Q14650",
+  "osm": 2565941
+ },
+ "Corgo": {
+  "wikidata": "Q3325117",
+  "osm": 2191675
+ },
+ "Águeda": {
+  "wikidata": "Q335963",
+  "osm": 2584461
+ },
+ "Dão": {
+  "wikidata": "Q15659",
+  "osm": 2579328
+ },
+ "Alva": {
+  "wikidata": "Q2049877",
+  "osm": 2579323
+ },
+ "Tua": {
+  "wikidata": "Q14626",
+  "osm": 2246970
+ },
+ "Sousa": {
+  "wikidata": "Q10362569",
+  "osm": 2191677
+ },
+ "Vez": {
+  "wikidata": "Q7924241",
+  "osm": 5739821
+ },
+ "Mira": {
+  "wikidata": "Q16671",
+  "osm": 7084167
+ },
+ "Ocreza": {
+  "wikidata": "Q15673",
+  "osm": 2848602
+ },
+ "Pônsul": {
+  "wikidata": "Q15676",
+  "osm": 22434774
+ }
+}
