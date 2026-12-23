@@ -52,6 +52,7 @@ HOME = "PRT"  # Natural Earth ADM0_A3 of the country the game is about
 NAME_FIELD = "NAME_PT"  # country names in the game's language
 CENTRE = (-8.0, 39.65)  # lon, lat
 SPAN = 740_000  # metres across the square map
+NAMES = {}  # country names Natural Earth lacks, by ADM0_A3
 CITIES = {  # a few places to read the map by; none shares a river's name
     "Lisboa": (-9.139, 38.722),
     "Porto": (-8.629, 41.158),
@@ -214,7 +215,7 @@ class Base:
                 a = c.attributes
                 self.countries.append(
                     (
-                        a[NAME_FIELD] or a["NAME"],
+                        NAMES.get(a["ADM0_A3"]) or a.get(NAME_FIELD) or a["NAME"],
                         a["ADM0_A3"] == HOME,
                         g,
                         to_proj(self.proj, g),
