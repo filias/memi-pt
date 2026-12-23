@@ -131,9 +131,15 @@ class FoodProvider(CategoryProvider):
         return result
 
 
+# People categories ask who, not what; in English through translations.
+WHO = "quem é?"
+WHO_EN = {WHO: "who is it?"}
+
+
 class MonarchyProvider(CategoryProvider):
     key = "pessoas:monarquia 1143-1910"
-    translations = {"en": MONARCHY_EN}
+    translations = {"en": MONARCHY_EN | WHO_EN}
+    question = WHO
     items = MONARCHY_ALL
     override_name = True
 
@@ -147,7 +153,8 @@ class MonarchyProvider(CategoryProvider):
 
 class RepublicProvider(CategoryProvider):
     key = "pessoas:república 1910-presente"
-    translations = {"en": REPUBLIC_EN}
+    translations = {"en": REPUBLIC_EN | WHO_EN}
+    question = WHO
     items = REPUBLIC_ALL
     override_name = True
 
@@ -201,7 +208,8 @@ class CitiesProvider(CategoryProvider):
 
 class PreKingdomProvider(CategoryProvider):
     key = "pessoas:antes de 1143"
-    translations = {"en": PRE_KINGDOM_EN}
+    translations = {"en": PRE_KINGDOM_EN | WHO_EN}
+    question = WHO
     items = PRE_KINGDOM_ALL
     override_name = True
 
