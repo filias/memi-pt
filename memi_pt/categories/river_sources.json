@@ -1,63 +1,87 @@
 {
  "Tejo": {
   "wikidata": "Q14294",
-  "osm": 2127463
+  "osm": 2127463,
+  "into": null
  },
  "Douro": {
   "wikidata": "Q14299",
-  "osm": 2566210
+  "osm": 2566210,
+  "into": null
  },
  "Guadiana": {
   "wikidata": "Q14305",
-  "osm": 289968
+  "osm": 289968,
+  "into": null
  },
  "Mondego": {
   "wikidata": "Q15656",
-  "osm": 2579330
+  "osm": 2579330,
+  "into": null
  },
  "Minho": {
   "wikidata": "Q14554",
-  "osm": 1226237
+  "osm": 1226237,
+  "into": null
  },
  "Sado": {
   "wikidata": "Q16669",
-  "osm": 4576911
+  "osm": 4576911,
+  "into": null
  },
  "Vouga": {
   "wikidata": "Q15653",
-  "osm": 2579336
+  "osm": 2579336,
+  "into": null
  },
  "Cávado": {
   "wikidata": "Q14582",
-  "osm": 2383409
+  "osm": 2383409,
+  "into": null
  },
  "Lima": {
   "wikidata": "Q14558",
-  "osm": 2448396
+  "osm": 2448396,
+  "into": null
  },
  "Ave": {
   "wikidata": "Q14591",
-  "osm": 2566010
+  "osm": 2566010,
+  "into": null
  },
  "Tâmega": {
   "wikidata": "Q14608",
-  "osm": 2579335
+  "osm": 2579335,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Zêzere": {
   "wikidata": "Q15671",
-  "osm": 2579337
+  "osm": 2579337,
+  "into": {
+   "wikidata": "Q14294",
+   "osm": 2127463
+  }
  },
  "Nabão": {
   "wikidata": "Q6957053",
-  "osm": 2579331
+  "osm": 2579331,
+  "into": {
+   "wikidata": "Q15671",
+   "osm": 2579337
+  }
  },
  "Lis": {
   "wikidata": "Q1440763",
-  "osm": 2579365
+  "osm": 2579365,
+  "into": null
  },
  "Arade": {
   "wikidata": "Q2455320",
-  "osm": 2848635
+  "osm": 2848635,
+  "into": null
  },
  "Gilão": {
   "wikidata": "Q5562657",
@@ -67,58 +91,108 @@
    84579910,
    84579911,
    222997927
-  ]
+  ],
+  "into": null
  },
  "Paiva": {
   "wikidata": "Q14617",
-  "osm": 2579332
+  "osm": 2579332,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Côa": {
   "wikidata": "Q14653",
-  "osm": 2191676
+  "osm": 2191676,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Sabor": {
   "wikidata": "Q14650",
-  "osm": 2565941
+  "osm": 2565941,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Corgo": {
   "wikidata": "Q3325117",
-  "osm": 2191675
+  "osm": 2191675,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Águeda": {
   "wikidata": "Q335963",
-  "osm": 2584461
+  "osm": 2584461,
+  "into": {
+   "wikidata": "Q15653",
+   "osm": 2579336
+  }
  },
  "Dão": {
   "wikidata": "Q15659",
-  "osm": 2579328
+  "osm": 2579328,
+  "into": {
+   "wikidata": "Q15656",
+   "osm": 2579330
+  }
  },
  "Alva": {
   "wikidata": "Q2049877",
-  "osm": 2579323
+  "osm": 2579323,
+  "into": {
+   "wikidata": "Q15656",
+   "osm": 2579330
+  }
  },
  "Tua": {
   "wikidata": "Q14626",
-  "osm": 2246970
+  "osm": 2246970,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Sousa": {
   "wikidata": "Q10362569",
-  "osm": 2191677
+  "osm": 2191677,
+  "into": {
+   "wikidata": "Q14299",
+   "osm": 2566210
+  }
  },
  "Vez": {
   "wikidata": "Q7924241",
-  "osm": 5739821
+  "osm": 5739821,
+  "into": {
+   "wikidata": "Q14558",
+   "osm": 2448396
+  }
  },
  "Mira": {
   "wikidata": "Q16671",
-  "osm": 7084167
+  "osm": 7084167,
+  "into": null
  },
  "Ocreza": {
   "wikidata": "Q15673",
-  "osm": 2848602
+  "osm": 2848602,
+  "into": {
+   "wikidata": "Q14294",
+   "osm": 2127463
+  }
  },
  "Pônsul": {
   "wikidata": "Q15676",
-  "osm": 22434774
+  "osm": 22434774,
+  "into": {
+   "wikidata": "Q14294",
+   "osm": 2127463
+  }
  }
 }
