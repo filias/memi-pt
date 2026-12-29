@@ -19,9 +19,22 @@ WIKIPEDIA = {
     "São Martinho de Dume": "Martin of Braga",
     "Hermenegildo Guterres": "Hermenegildo Guterres",
     "Mumadona Dias": "Mumadona Dias",
-    "Egas Moniz": "Egas Moniz, the Tutor",
+    "Egas Moniz": "Egas Moniz o Aio",
     "Sertório": "Quintus Sertorius",
     "Décimo Júnio Bruto": "Decimus Junius Brutus Callaicus",
+}
+
+# Pictures chosen on Commons, for figures whose Wikipedia article has none
+# the game can use.
+COMMONS_FILES = {
+    # His tomb effigy in Tui cathedral's cloister.
+    "Hermenegildo Guterres": "Hguterres.png",
+    # The painted statue on horseback by the bridge at Ponte de Lima: the
+    # Roman crossing of the Lima, "the river of forgetting".
+    "Décimo Júnio Bruto": "Decimus Junius Brutus - Ponte de Lima - Portugal 🇵🇹 (54063531695).jpg",
+    # No portrait survives: his tomb at Paço de Sousa, carved with his
+    # legend, riding to Toledo with ropes round their necks (CC BY 2.0).
+    "Egas Moniz": "Salvador de Paço de Sousa (52698833860).jpg",
 }
 
 TAGS = {

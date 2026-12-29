@@ -58,6 +58,7 @@ from memi_pt.categories.pre_kingdom import (
     EN as PRE_KINGDOM_EN,
     FIGURES as PRE_KINGDOM_ALL,
     WIKIPEDIA as PRE_KINGDOM_WIKI,
+    COMMONS_FILES as PRE_KINGDOM_FILES,
     TAGS as PRE_KINGDOM_TAGS,
 )
 from memi_pt.categories.republic import (
@@ -215,7 +216,14 @@ class PreKingdomProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = PRE_KINGDOM_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        filename = PRE_KINGDOM_FILES.get(item)
+        if not filename:
+            return images.get_wikipedia_image(wiki)
+        result = images.get_commons_file_image(filename)
+        if result:
+            # "Know more" and the details panel: the article, not the file.
+            result["url"] = "https://en.wikipedia.org/wiki/" + quote(wiki.replace(" ", "_"))
+        return result
 
     def get_tag(self, item):
         return PRE_KINGDOM_TAGS.get(item)
