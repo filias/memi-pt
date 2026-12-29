@@ -95,6 +95,7 @@ ENGLISH = {
     "label_what_is_it": "what is it?",
     "label_card_count": "{count} of {total} cards",
     "label_card_total": "{total} cards",
+    "label_card_progress": "card {seen} of {count}",
     "label_all": "all",
     "label_contents": "what's in this category",
     "category_labels": {
@@ -274,6 +275,7 @@ config = MemiConfig(
     label_what_is_it="o que é?",
     label_card_count="{count} de {total} cartas",
     label_card_total="{total} cartas",
+    label_card_progress="carta {seen} de {count}",
     label_all="todos",
     label_contents="o que há nesta categoria",
     languages={"en": ENGLISH},
