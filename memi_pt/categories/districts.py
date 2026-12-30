@@ -37,7 +37,7 @@ MAP_FILES = {
     "Aveiro": "LocalAveiro.svg",
     "Beja": "LocalBeja.svg",
     "Braga": "LocalBraga.svg",
-    "Bragança": "LocalBragworka.svg",
+    "Bragança": "LocalDistritoBraganca.svg",
     "Castelo Branco": "LocalCasteloBranco.svg",
     "Coimbra": "LocalCoimbra.svg",
     "Évora": "LocalEvora.svg",

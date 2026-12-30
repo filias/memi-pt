@@ -288,6 +288,7 @@ config = MemiConfig(
 )
 
 import os
+
 from flask import redirect
 
 instance_static = os.path.join(os.path.dirname(__file__), "..", "static")

@@ -4,82 +4,77 @@ import base64
 from pathlib import Path
 from urllib.parse import quote
 
-from memi_engine import CategoryProvider, ScientificNameProvider, register
-from memi_engine import images
+from memi_engine import CategoryProvider, ScientificNameProvider, images, register
 
-from memi_pt.categories.cities import (
-    CITIES,
-    EN as CITY_EN,
-    REGIONS as CITY_REGIONS,
-    WIKIPEDIA as CITY_WIKI,
-)
-from memi_pt.categories.clubs import (
-    EN as CLUB_EN,
-    CLUBS,
-    LOGOS as CLUB_LOGOS,
-    TAGS as CLUB_TAGS,
-    WIKIPEDIA as CLUB_WIKI,
-)
-from memi_pt.categories.paintings import (
-    COMMONS_FILES as PAINTING_FILES,
-    EN as PAINTING_EN,
-    PAINTINGS,
-    TAGS as PAINTING_TAGS,
-)
 from memi_pt import rivermaps
-from memi_pt.categories.rivers import (
-    ARTICLES as RIVER_ARTICLES,
-    EN as RIVER_EN,
-    RIVERS,
-    TAGS as RIVER_TAGS,
-    WIKIPEDIA as RIVER_WIKI,
-)
-from memi_pt.categories.districts import (
-    EN as DISTRICT_EN,
-    DISTRICTS,
-    MAP_FILES as DISTRICT_MAPS,
-    WIKIPEDIA as DISTRICT_WIKI,
-)
-from memi_pt.categories.monuments import (
-    EN as MONUMENT_EN,
-    MONUMENTS,
-    LOCATIONS,
-    WIKIPEDIA as MONUMENT_WIKI,
-)
-from memi_pt.categories.food import EN as FOOD_EN, FOOD
+from memi_pt.categories.cities import CITIES
+from memi_pt.categories.cities import EN as CITY_EN
+from memi_pt.categories.cities import REGIONS as CITY_REGIONS
+from memi_pt.categories.cities import WIKIPEDIA as CITY_WIKI
+from memi_pt.categories.clubs import CLUBS
+from memi_pt.categories.clubs import EN as CLUB_EN
+from memi_pt.categories.clubs import LOGOS as CLUB_LOGOS
+from memi_pt.categories.clubs import TAGS as CLUB_TAGS
+from memi_pt.categories.clubs import WIKIPEDIA as CLUB_WIKI
+from memi_pt.categories.districts import DISTRICTS
+from memi_pt.categories.districts import EN as DISTRICT_EN
+from memi_pt.categories.districts import MAP_FILES as DISTRICT_MAPS
+from memi_pt.categories.districts import WIKIPEDIA as DISTRICT_WIKI
+from memi_pt.categories.food import EN as FOOD_EN
+from memi_pt.categories.food import FOOD
 from memi_pt.categories.language import ENGLISH, PHRASE_NOTES, PHRASES, phrase_slug
-from memi_pt.categories.monarchy import (
-    ALL as MONARCHY_ALL,
-    EN as MONARCHY_EN,
-    WIKIPEDIA as MONARCHY_WIKI,
-    TAGS as MONARCHY_TAGS,
+from memi_pt.categories.monarchy import ALL as MONARCHY_ALL
+from memi_pt.categories.monarchy import EN as MONARCHY_EN
+from memi_pt.categories.monarchy import TAGS as MONARCHY_TAGS
+from memi_pt.categories.monarchy import WIKIPEDIA as MONARCHY_WIKI
+from memi_pt.categories.monuments import EN as MONUMENT_EN
+from memi_pt.categories.monuments import (
+    LOCATIONS,
+    MONUMENTS,
 )
-from memi_pt.categories.pre_kingdom import (
-    EN as PRE_KINGDOM_EN,
-    FIGURES as PRE_KINGDOM_ALL,
-    WIKIPEDIA as PRE_KINGDOM_WIKI,
-    COMMONS_FILES as PRE_KINGDOM_FILES,
-    TAGS as PRE_KINGDOM_TAGS,
-)
-from memi_pt.categories.republic import (
-    ALL as REPUBLIC_ALL,
-    EN as REPUBLIC_EN,
-    WIKIPEDIA as REPUBLIC_WIKI,
-    TAGS as REPUBLIC_TAGS,
-)
+from memi_pt.categories.monuments import WIKIPEDIA as MONUMENT_WIKI
 from memi_pt.categories.nature import (
-    EN as NATURE_EN,
     ALL_ANIMALS,
     ALL_PLANTS,
     ANIMAL_WIKIPEDIA,
     PLANT_WIKIPEDIA,
     SCIENTIFIC_NAMES,
 )
+from memi_pt.categories.nature import EN as NATURE_EN
+from memi_pt.categories.paintings import COMMONS_FILES as PAINTING_FILES
+from memi_pt.categories.paintings import EN as PAINTING_EN
+from memi_pt.categories.paintings import PAINTINGS
+from memi_pt.categories.paintings import TAGS as PAINTING_TAGS
+from memi_pt.categories.pictures import PICTURES
+from memi_pt.categories.pre_kingdom import COMMONS_FILES as PRE_KINGDOM_FILES
+from memi_pt.categories.pre_kingdom import EN as PRE_KINGDOM_EN
+from memi_pt.categories.pre_kingdom import FIGURES as PRE_KINGDOM_ALL
+from memi_pt.categories.pre_kingdom import TAGS as PRE_KINGDOM_TAGS
+from memi_pt.categories.pre_kingdom import WIKIPEDIA as PRE_KINGDOM_WIKI
+from memi_pt.categories.republic import ALL as REPUBLIC_ALL
+from memi_pt.categories.republic import EN as REPUBLIC_EN
+from memi_pt.categories.republic import TAGS as REPUBLIC_TAGS
+from memi_pt.categories.republic import WIKIPEDIA as REPUBLIC_WIKI
+from memi_pt.categories.rivers import ARTICLES as RIVER_ARTICLES
+from memi_pt.categories.rivers import EN as RIVER_EN
+from memi_pt.categories.rivers import RIVERS
+from memi_pt.categories.rivers import TAGS as RIVER_TAGS
+from memi_pt.categories.rivers import WIKIPEDIA as RIVER_WIKI
 
 # Mainland Portugal, the Azores and Madeira. Wikidata coordinates outside it
 # belong to something other than the place on the card, so they get no map.
 PORTUGAL_BOUNDS = ((32.0, 42.2), (-31.6, -6.1))
 
+
+
+def _or_picture(result, item):
+    """``result``, or when it has no picture, the one PICTURES names."""
+    if result and result.get("image"):
+        return result
+    if item in PICTURES:
+        lang, article = PICTURES[item]
+        return images.find_wikipedia_image(article, lang)
+    return result
 
 class DistrictsProvider(CategoryProvider):
     key = "geografia:distritos"
@@ -112,7 +107,7 @@ class MonumentsProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = MONUMENT_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
     def get_tag(self, item):
         return LOCATIONS.get(item)
@@ -129,7 +124,7 @@ class FoodProvider(CategoryProvider):
         result = images.get_wikipedia_image(item)
         if not result or not result.get("image"):
             result = images.get_wikipedia_image(item + " (food)")
-        return result
+        return _or_picture(result, item)
 
 
 # People categories ask who, not what; in English through translations.
@@ -146,7 +141,7 @@ class MonarchyProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = MONARCHY_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
     def get_tag(self, item):
         return MONARCHY_TAGS.get(item)
@@ -161,7 +156,7 @@ class RepublicProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = REPUBLIC_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
     def get_tag(self, item):
         return REPUBLIC_TAGS.get(item)
@@ -176,7 +171,7 @@ class AnimalsProvider(ScientificNameProvider):
 
     def get_image(self, item):
         wiki = ANIMAL_WIKIPEDIA.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
 
 class PlantsProvider(ScientificNameProvider):
@@ -188,7 +183,7 @@ class PlantsProvider(ScientificNameProvider):
 
     def get_image(self, item):
         wiki = PLANT_WIKIPEDIA.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
 
 class CitiesProvider(CategoryProvider):
@@ -201,7 +196,7 @@ class CitiesProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = CITY_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        return _or_picture(images.get_wikipedia_image(wiki), item)
 
     def get_tag(self, item):
         return CITY_REGIONS.get(item)
