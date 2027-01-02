@@ -286,3 +286,12 @@ EN = {
     "Secretário-geral da ONU, n. 1949": "UN Secretary-General, b. 1949",
     "Treinador, n. 1963": "Football manager, b. 1963",
 }
+
+
+# People shown as they're best known rather than by Wikipedia's picture: a
+# statue (Zeca Afonso, of whom Commons has no free photograph, so his painted
+# portrait) or a recent photo of someone known from decades ago.
+PHOTOS = {
+    "Zeca Afonso": "José Afonso by Henrique Matos 001.jpg",
+    "António Ramalho Eanes": "Ramalho Eanes, North Portico, 1983.jpg",
+}

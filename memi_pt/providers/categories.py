@@ -54,6 +54,7 @@ from memi_pt.categories.pre_kingdom import WIKIPEDIA as PRE_KINGDOM_WIKI
 from memi_pt.categories.republic import ALL as REPUBLIC_ALL
 from memi_pt.categories.republic import EN as REPUBLIC_EN
 from memi_pt.categories.republic import TAGS as REPUBLIC_TAGS
+from memi_pt.categories.republic import PHOTOS as REPUBLIC_PHOTOS
 from memi_pt.categories.republic import WIKIPEDIA as REPUBLIC_WIKI
 from memi_pt.categories.rivers import ARTICLES as RIVER_ARTICLES
 from memi_pt.categories.rivers import EN as RIVER_EN
@@ -156,7 +157,12 @@ class RepublicProvider(CategoryProvider):
 
     def get_image(self, item):
         wiki = REPUBLIC_WIKI.get(item, item)
-        return _or_picture(images.get_wikipedia_image(wiki), item)
+        found = _or_picture(images.get_wikipedia_image(wiki), item)
+        photo = REPUBLIC_PHOTOS.get(item)
+        picture = photo and images.get_commons_file_image(photo)
+        if picture:
+            return {**(found or {"name": item}), "image": picture["image"]}
+        return found
 
     def get_tag(self, item):
         return REPUBLIC_TAGS.get(item)
